@@ -10,6 +10,7 @@ from __future__ import annotations
 import base64
 import difflib
 import math
+import os
 import time
 from datetime import datetime, timedelta
 from typing import Any
@@ -17,7 +18,9 @@ from typing import Any
 import httpx
 
 BASE_URL = "https://api.umag.kz/rest/cabinet"
-CLIENT_VER = "angular_cabinet_20.0.10"
+# Matches the official web.umag.kz client (checked 2026-12-03).
+# Allow an operational update when UMAG raises its minimum client version.
+CLIENT_VER = os.environ.get("UMAG_CLIENT_VERSION", "angular_cabinet_20.10.2")
 API_VER = "1.4"
 
 SELLER_FIELD_NAME = "Продавцы"
